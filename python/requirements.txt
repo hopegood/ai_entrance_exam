@@ -1,0 +1,19 @@
+# Python 3.13
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+langchain==1.2.13
+langgraph==1.1.3
+langchain-openai>=0.3.0
+sqlalchemy>=2.0.36
+pymysql>=1.1.1
+cryptography>=42.0.0
+pydantic-settings>=2.6.0
+jinja2>=3.1.4
+weasyprint>=62.0
+python-dotenv>=1.0.1
+httpx>=0.27.0
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+alibabacloud-ocr-api20210707>=3.1.3
+alibabacloud-tea-openapi>=0.4.4
+alibabacloud-tea-util>=0.3.14

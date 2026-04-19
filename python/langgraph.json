@@ -1,0 +1,11 @@
+{
+  "$schema": "https://langgra.ph/schema.json",
+  "dependencies": ["."],
+  "graphs": {
+    "exam_generator_agent": "./app/services/exam_generator.py:graph",
+    "paper_grader_agent": "./app/services/paper_grader.py:graph"
+
+  },
+  "env": ".env",
+  "image_distro": "wolfi"
+}

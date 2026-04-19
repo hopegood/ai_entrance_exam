@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>试卷 - {{ exam.subject }} (学生卷)</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body { font-family: "Source Han Sans SC", "Microsoft YaHei", SimHei, sans-serif; font-size: 11pt; color: #111; }
+    h1 { text-align: center; font-size: 16pt; margin: 0 0 8px; }
+    .meta { text-align: center; font-size: 10pt; color: #444; margin-bottom: 18px; }
+    .q { margin-bottom: 14px; page-break-inside: avoid; }
+    .q-title { font-weight: 600; margin-bottom: 6px; }
+    .opts { margin-left: 1em; }
+    .opt { margin: 2px 0; }
+  </style>
+  <script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']]
+    }
+  };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <h1>{{ exam.title or '试卷' }}</h1>
+  <div class="meta">
+    年级：{{ exam.grade }} &nbsp;|&nbsp; 科目：{{ exam.subject }} &nbsp;|&nbsp; 难度：{{ exam.difficulty }}
+    {% if exam.knowledge_points %}
+    <br/>知识点：{{ exam.knowledge_points | join('、') }}
+    {% endif %}
+  </div>
+  {% for q in exam.questions %}
+  <div class="q">
+    <div class="q-title">{{ q.question_no }}. 【{{ q.question_type }}】{{ q.question_text }}</div>
+    {% if q.question_type != "填空题" %}
+    <div class="opts">
+      {% for o in q.options %}
+      <div class="opt">{{ o.content }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+    "python.languageServer": "Pylance",
+    "python.analysis.autoImportCompletions": true,
+    "mcpServers": {
+        "your-server-name": {
+            "command": "python",
+            "args": ["E:\\study\\python\\app\\llm\\MCP\\employeeServer.py"],
+            "enabled": true,
+            "autoApprove": []
+    }
+  }
+}
